@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf1ef;--card:#fffaf8;--ink:#4a2433;--mute:#7d5c66;--acc:#8a6428;--gold:#c2a05e;--sage:#8a9c80;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#2a1620;--card:#371e2a;--ink:#f8e9e6;--mute:#cfb2b8;--acc:#dcbc7a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.65 'Cormorant Garamond',Georgia,serif}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h1{font-size:clamp(54px,16vw,78px);margin:8px 0}h2{font-size:44px;color:var(--acc);margin-bottom:18px}h3{font-size:25px;font-weight:700;line-height:1.3}
+main{max-width:460px;margin:auto;padding:0 22px env(safe-area-inset-bottom)}
+section{padding:52px 0;text-align:center}
+section+section::before{content:"❀";display:block;color:var(--gold);font-size:22px;margin:-52px 0 40px}
+.card{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;border-radius:22px;padding:24px 20px;margin-top:14px}
+.hero .card{border-radius:160px 160px 22px 22px;padding:52px 24px 28px}
+.mute,small{color:var(--mute)}
+button,.btn{display:inline-block;background:#7a3b4f;color:#fff6ee;border:1px solid #c2a05e;border-radius:99px;padding:11px 26px;margin:10px 4px 4px;font:700 17px 'Cormorant Garamond',Georgia,serif;text-decoration:none;cursor:pointer}
+input,select,textarea{width:100%;margin-top:10px;padding:13px 18px;border-radius:18px;border:1px solid var(--gold);background:var(--card);color:var(--ink);font:inherit}
+#cover{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#8d4a60,#3d1a28 75%);color:#fff3ea;text-align:center;transition:opacity 1s,transform 1s;overflow:auto}
+#cover.open{opacity:0;transform:scale(1.12);pointer-events:none}
+.ticket{position:relative;width:min(330px,100%);border:1px solid #dcbc7a;outline:1px solid #dcbc7a;outline-offset:8px;border-radius:200px 200px 16px 16px;padding:64px 22px 30px}
+.ticket small{color:#ecd5a4}.ticket hr{border:0;border-top:1px solid #dcbc7a;width:90px;margin:16px auto}
+#cover button{background:#f6dfc0;color:#4a2433}
+#guest{font-size:26px;font-weight:700;overflow-wrap:anywhere}
+.count{display:grid;gap:8px}.count .card{padding:18px 2px;border-radius:99px}.count b{display:block;font-size:64px;line-height:1.2}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal div{aspect-ratio:3/4;border-radius:99px 99px 16px 16px;border:1px solid var(--gold);background:linear-gradient(160deg,#f1cfc9,#c98b98 55%,#8a9c80) center/cover;display:grid;place-items:end center;padding:12px;color:#3d1a28}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:none}
+.petal{position:fixed;top:-20px;z-index:10;width:11px;height:15px;border-radius:100% 0 100% 0;background:#efb9bd;opacity:.6;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(50px,110vh) rotate(420deg)}}
+.rv{opacity:0;transition:opacity 1.2s}.rv.in{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1}.petal{display:none}}
+
+/* Latar sakura */
+:root{--bg:#fde8ee}
+body{background:linear-gradient(#fbd9e4,#fff4f6 50%,#fbdbe6) fixed var(--bg)}
+@media(prefers-color-scheme:dark){:root{--bg:#2a1622}body{background:linear-gradient(#3b1c30,#24131e 50%,#3b1c30) fixed var(--bg)}}
+#cover{background:radial-gradient(circle at 50% 35%,#c96f8c,#5a2238 78%)}
+.card{background:color-mix(in srgb,var(--card) 88%,transparent)}
+.dahan{position:fixed;width:min(58vw,270px);pointer-events:none;z-index:-1;transform-origin:0 0;animation:goyang 6s ease-in-out infinite alternate}
+#cover .dahan{z-index:0;position:absolute}
+.ticket{z-index:1;margin:auto}
+.d1{top:0;left:0}.d2{top:0;right:0;transform-origin:100% 0;animation-delay:-3s}
+.d2 svg{transform:scaleX(-1)}.d3{bottom:0;left:0;transform-origin:0 100%}.d3 svg{transform:scaleY(-1)}
+.d4{bottom:0;right:0;transform-origin:100% 100%;animation-delay:-2s}.d4 svg{transform:scale(-1)}
+@keyframes goyang{from{rotate:-3deg}to{rotate:4deg}}
+.petal{width:14px;height:16px;border-radius:0;background:linear-gradient(#ffd7e3,#f48fb1);opacity:.85;clip-path:polygon(50% 100%,10% 65%,0 30%,20% 4%,40% 0,50% 16%,60% 0,80% 4%,100% 30%,90% 65%)}
+@media(prefers-reduced-motion:reduce){.dahan{animation:none}}
+</style>
+</head>
+<body>
+<div id="cover"><div class="ticket">
+  <small>Undangan Pernikahan</small>
+  <h1 data-t="pasangan"></h1>
+  <p data-t="tanggalTeks"></p>
+  <hr>
+  <p>Kepada yang terhormat</p>
+  <p id="guest">Bapak/Ibu/Saudara/i</p>
+  <button id="openBtn">Buka Undangan</button>
+</div></div>
+
+<main>
+<section class="hero">
+  <div class="card"><small>Kami akan menikah</small>
+  <h1 data-t="pasangan"></h1>
+  <p data-t="tanggalTeks"></p></div>
+  <p style="margin-top:28px">Dengan penuh sukacita, kami mengundang Anda untuk hadir dan memberikan doa restu.</p>
+  <div class="card"><h3 data-t="wanita"></h3><p class="mute" data-t="ortuWanita"></p></div>
+  <div class="card"><h3 data-t="pria"></h3><p class="mute" data-t="ortuPria"></p></div>
+</section>
+<section class="rv"><h2>6 Tahun Menuju Bahagia</h2><p style="margin-bottom:8px">Setelah 6 tahun bersama, kami melangkah ke pelaminan.</p><div class="count" id="count"></div><a class="btn" id="cal" target="_blank" rel="noopener">Simpan ke Kalender</a></section>
+<section class="rv"><h2>Kisah Kami</h2><div id="story"></div></section>
+<section class="rv"><h2>Jadwal Acara</h2><div id="events"></div></section>
+<section class="rv"><h2>Galeri</h2><div class="gal" id="gallery"></div></section>
+<section class="rv"><h2>Konfirmasi Kehadiran</h2>
+  <input id="rName" placeholder="Nama Anda" aria-label="Nama Anda">
+  <select id="rStat" aria-label="Kehadiran"><option>Hadir</option><option>Tidak bisa hadir</option></select>
+  <select id="rQty" aria-label="Jumlah tamu"><option>1 orang</option><option>2 orang</option></select>
+  <textarea id="rMsg" rows="3" placeholder="Ucapan dan doa" aria-label="Ucapan"></textarea>
+  <button id="send">Kirim lewat WhatsApp</button>
+</section>
+<section class="rv"><h2>Amplop Digital</h2><p class="mute">Doa restu Anda sudah sangat berarti. Bila ingin memberi tanda kasih:</p><div id="gifts"></div></section>
+<section style="border:0"><h2>Sampai Jumpa di Hari H</h2><p data-t="pasangan"></p></section>
+</main>
+<button id="music" aria-label="Musik">♫ Musik</button>
+
+<script>
+// ====== EDIT DATA DI SINI ======
+const CONFIG = {
+  pasangan: "Rezki & Sherly",
+  wanita: "Sherly",
+  pria: "Rezki",
+  ortuWanita: "Putri dari Bapak (nama) & Ibu (nama)",
+  ortuPria: "Putra dari Bapak (nama) & Ibu (nama)",
+  tanggalTeks: "Sabtu, 12 Juni 2027",
+  mulai: "2027-06-12T09:00:00+08:00",   // +08:00 = WITA
+  selesai: "2027-06-12T14:00:00+08:00",
+  awalBersama: "2021-06-12",
+  whatsapp: "6285249468580",                          // contoh: "62812xxxxxxx"
+  musik: "lagu.mp3",                             // contoh: "lagu.mp3" (file milik sendiri)
+  cerita: [
+    ["Pertemuan", "Tulis bagaimana kalian pertama bertemu."],
+    ["Jadian", "Tulis momen saat mulai bersama."],
+    ["Lamaran", "Tulis cerita lamaran kalian."],
+    ["6 Tahun Bersama", "Enam tahun saling menjaga, kini kami siap mengucap janji."]
+  ],
+  acara: [
+    {nama:"Akad / Pemberkatan", jam:"09.00 WITA", tempat:"Nama tempat dan alamat"},
+    {nama:"Resepsi", jam:"11.00 – 14.00 WITA", tempat:"Nama gedung dan alamat"}
+  ],
+  foto: ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg"],                   // contoh: "foto1.jpg"
+  rekening: [{bank:"Nama Bank", nomor:"0000000000", an:"Nama Pemilik"}]
+};
+// ===============================
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+document.querySelectorAll("[data-t]").forEach(e => e.textContent = CONFIG[e.dataset.t]);
+
+// Nama tamu: ?to=Budi+Santoso  atau  #to-Budi-Santoso
+const hash = location.hash.startsWith("#to-") ? location.hash.slice(4).replace(/-/g, " ") : "";
+const tamu = new URLSearchParams(location.search).get("to") || hash;
+if (tamu) { let n = tamu; try { n = decodeURIComponent(tamu); } catch {} $("guest").textContent = n; $("rName").value = n; }
+
+CONFIG.cerita.forEach(([judul, isi]) => { const c = el("div", "", "card"); c.append(el("h3", judul), el("p", isi)); $("story").append(c); });
+CONFIG.acara.forEach(a => {
+  const c = el("div", "", "card"), m = el("a", "Buka Peta", "btn");
+  m.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.tempat);
+  m.target = "_blank"; m.rel = "noopener";
+  c.append(el("h3", a.nama), el("p", CONFIG.tanggalTeks), el("p", a.jam), el("p", a.tempat, "mute"), m);
+  $("events").append(c);
+});
+CONFIG.foto.forEach((src, i) => { const d = el("div", src ? "" : "Foto " + (i + 1)); if (src) d.style.backgroundImage = `url("${src}")`; $("gallery").append(d); });
+CONFIG.rekening.forEach(r => {
+  const c = el("div", "", "card"), b = el("button", "Salin Nomor");
+  b.onclick = async () => { try { await navigator.clipboard.writeText(r.nomor); b.textContent = "Tersalin ✓"; } catch { b.textContent = "Salin manual ya"; } };
+  c.append(el("h3", r.bank), el("p", r.nomor), el("p", "a.n. " + r.an, "mute"), b);
+  $("gifts").append(c);
+});
+
+const stamp = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g, "");
+$("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Pernikahan " + CONFIG.pasangan) + "&dates=" + stamp(CONFIG.mulai) + "/" + stamp(CONFIG.selesai);
+
+// 6 tahun dalam hitungan hari (12 Juni 2021 s.d. 12 Juni 2027)
+const hari = Math.round((Date.parse(CONFIG.mulai.slice(0, 10)) - Date.parse(CONFIG.awalBersama)) / 86400000);
+const kartu = el("div", "", "card");
+kartu.append(el("b", hari.toLocaleString("id-ID")), el("small", "hari bersama, genap 6 tahun di hari pernikahan"));
+$("count").replaceChildren(kartu);
+
+$("send").onclick = () => {
+  const nama = $("rName").value.trim();
+  if (!nama) { $("rName").placeholder = "Isi nama dulu ya"; $("rName").focus(); return; }
+  const teks = `Halo, saya ${nama}. Konfirmasi: ${$("rStat").value} (${$("rQty").value}). ${$("rMsg").value}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
+};
+
+const audio = CONFIG.musik ? new Audio(CONFIG.musik) : null;
+if (audio) { audio.loop = true; $("music").onclick = () => audio.paused ? audio.play() : audio.pause(); }
+
+// Dahan sakura
+const bunga = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r})">` +
+  [0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a})" d="M0 0C-13-8-14-24-5-27L0-22L5-27C14-24 13-8 0 0Z" fill="#f8a9c2" stroke="#fde0e8"/>`).join("") +
+  `<circle r="4" fill="#d9577f"/></g>`;
+const dahan = `<svg viewBox="0 0 220 200" width="100%"><path d="M-5 12C60 30 95 45 130 90S175 140 205 150M75 38C110 30 140 40 165 22M115 72C100 110 75 125 55 165" fill="none" stroke="#7a4a45" stroke-width="5" stroke-linecap="round"/>` +
+  [[20,18,1],[55,35,.75],[82,32,1.1],[130,36,.8],[165,22,1],[118,75,1.2],[90,115,.8],[58,162,1],[145,112,.9],[200,148,.8],[35,45,.6]].map(b => bunga(...b)).join("") + `</svg>`;
+[[document.body, "d1"], [document.body, "d2"], [document.body, "d3"], [$("cover"), "d1"], [$("cover"), "d4"]].forEach(([induk, kelas]) => {
+  const d = el("div", "", "dahan " + kelas); d.innerHTML = dahan; induk.prepend(d);
+});
+for (let i = 0; i < 30; i++) {
+  const p = el("i", "", "petal");
+  p.style.cssText = `left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 8}s;animation-delay:${-Math.random() * 12}s`;
+  document.body.append(p);
+}
+document.body.style.overflow = "hidden";
+$("openBtn").onclick = () => {
+  $("cover").classList.add("open");
+  document.body.style.overflow = "";
+  setTimeout(() => $("cover").hidden = true, 1000);
+  if (audio) { $("music").style.display = "block"; audio.play().catch(() => {}); }
+};
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .1});
+document.querySelectorAll(".rv").forEach(e => io.observe(e));
+</script>
+</body>
+</html>
